@@ -261,6 +261,29 @@ footer{padding:52px 0 44px;border-top:1px solid var(--line);background:#fff}
   .demo-actions .demo-btn{flex:1}
 }
 
+/* Interactive mockup, cards, plans */
+button.doc{width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid transparent;cursor:pointer}
+button.doc:hover{background:#fff;border-color:#f3d9a7}
+button.status{font:inherit;cursor:pointer}
+button.status:hover{border-color:var(--amber)}
+button.mini-btn{font:inherit;cursor:pointer;border:0}
+button.mini-btn.out{border:1.5px solid #ecd3a4}
+.suggest-dismissed{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.suggest-dismissed button{font:inherit;font-weight:700;color:var(--orange-deep);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+.try-link{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:.92rem;color:var(--orange-deep);background:none;border:0;cursor:pointer;padding:0;text-align:left}
+.try-link:hover{text-decoration:underline}
+.fcard,.step{display:flex;flex-direction:column}
+.fcard .try-link,.step .try-link{margin-top:auto;padding-top:16px}
+.plan.selected{border-color:var(--orange);box-shadow:0 30px 56px -24px rgba(234,88,12,.55)}
+.plan .selected-tag{display:none;position:absolute;top:-15px;right:18px;background:var(--ink);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.plan.selected .selected-tag{display:block}
+.plan button.btn{font:inherit;cursor:pointer;justify-content:center}
+.plan-summary{max-width:820px;margin:34px auto 0;background:#fff8ec;border:1.5px dashed #f0c67e;border-radius:18px;padding:24px 28px;text-align:left}
+.plan-summary h3{margin:0 0 8px;font-size:1.15rem}
+.plan-summary p{margin:0 0 10px;color:var(--ink-2)}
+.plan-summary .demo-actions{margin-top:14px}
+.credit-pill{font-size:.8rem;font-weight:800;color:var(--green);background:var(--green-bg);border:1px solid #bfe6cc;border-radius:999px;padding:5px 12px;white-space:nowrap}
+
 /* Reveal */
 html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 html.js .reveal.in{opacity:1;transform:none}
@@ -319,36 +342,35 @@ html.js .reveal.in{opacity:1;transform:none}
 
       <!-- Editor mockup -->
       <div class="mock-zone reveal">
-        <div class="mock" role="img" aria-label="Preview of the writing editor: a documents sidebar, a draft article with an assistant suggestion card, and workflow status pills from Draft to Published.">
-          <div aria-hidden="true">
+        <div class="mock" aria-label="Interactive preview: pick a sample document, set its workflow status, or apply the assistant suggestion in the working demo below.">
             <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">your-domain.com/workspace/editor</span></div>
             <div class="mock-body">
               <aside class="mock-side">
                 <h4>Workspace</h4>
                 <div class="mock-ws">Marketing Team</div>
-                <div class="doc active">
+                <button type="button" class="doc active" data-sample-doc="0" aria-pressed="true">
                   <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
                   <span><b>Product launch post</b><span>In review · Editor</span></span>
-                </div>
-                <div class="doc">
+                </button>
+                <button type="button" class="doc" data-sample-doc="1" aria-pressed="false">
                   <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
                   <span><b>Onboarding email series</b><span>Draft · Writer</span></span>
-                </div>
-                <div class="doc">
+                </button>
+                <button type="button" class="doc" data-sample-doc="2" aria-pressed="false">
                   <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
                   <span><b>Landing page copy</b><span>Approved · Editor</span></span>
-                </div>
-                <div class="doc">
+                </button>
+                <button type="button" class="doc" data-sample-doc="3" aria-pressed="false">
                   <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
                   <span><b>Monthly newsletter</b><span>Published</span></span>
-                </div>
+                </button>
               </aside>
               <div class="mock-main">
                 <div class="mock-top">
-                  <span class="status on-draft"><i></i>Draft</span><span class="mock-flow-arrow">→</span>
-                  <span class="status on-review"><i></i>In review</span><span class="mock-flow-arrow">→</span>
-                  <span class="status on-approved"><i></i>Approved</span><span class="mock-flow-arrow">→</span>
-                  <span class="status on-published"><i></i>Published</span>
+                  <button type="button" class="status on-draft" data-mock-status="Draft" title="Set demo status to Draft"><i aria-hidden="true"></i>Draft</button><span class="mock-flow-arrow">→</span>
+                  <button type="button" class="status on-review" data-mock-status="In review" title="Set demo status to In review"><i aria-hidden="true"></i>In review</button><span class="mock-flow-arrow">→</span>
+                  <button type="button" class="status on-approved" data-mock-status="Approved" title="Set demo status to Approved"><i aria-hidden="true"></i>Approved</button><span class="mock-flow-arrow">→</span>
+                  <button type="button" class="status on-published" data-mock-status="Published" title="Set demo status to Published"><i aria-hidden="true"></i>Published</button>
                 </div>
                 <p class="mock-title">Introducing a calmer way to ship content</p>
                 <p class="mock-meta">Brief: product launch · Brand voice: Warm &amp; direct · 842 words · Autosaved just now</p>
@@ -356,17 +378,16 @@ html.js .reveal.in{opacity:1;transform:none}
                 <div class="line w92"></div>
                 <div class="line hl w86"></div>
                 <div class="line w78"></div>
-                <div class="suggest">
+                <div class="suggest" id="suggestCard">
                   <div class="suggest-head">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8L19 20.6l-.8-2-2-.8 2-.8Z"/></svg>
                     Assistant suggestion
                   </div>
                   <p>Tighten the opening: lead with the reader&rsquo;s problem, then name the outcome in one line — matched to your saved brand voice.</p>
-                  <div class="suggest-actions"><span class="mini-btn fill">Apply rewrite</span><span class="mini-btn out">Dismiss</span></div>
+                  <div class="suggest-actions"><button type="button" class="mini-btn fill" id="applySuggestionBtn">Apply in demo editor</button><button type="button" class="mini-btn out" id="dismissSuggestionBtn">Dismiss</button></div>
                 </div>
               </div>
             </div>
-          </div>
         </div>
         <div class="badge badge-voice" aria-hidden="true">
           <span class="badge-ic" style="background:#fef0d3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4h4l5 5V5L8 10H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>
@@ -395,6 +416,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="demo-bar">
           <strong>Content workspace</strong>
           <span class="demo-tag">Browser demo</span>
+          <span class="credit-pill" id="creditPill">Free plan · 10 of 10 credits left (simulated)</span>
           <span class="demo-note">Saved only in this browser (localStorage)</span>
         </div>
         <div class="demo-grid">
@@ -470,6 +492,7 @@ html.js .reveal.in{opacity:1;transform:none}
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
                 Export .md
               </button>
+              <button class="demo-btn ghost small" type="button" id="copyBtn">Copy draft</button>
               <button class="demo-btn ghost small" type="button" id="clearBtn">Clear draft</button>
             </div>
             <p class="demo-msg" id="demoMsg" role="status" aria-live="polite"></p>
@@ -491,31 +514,37 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
           <h3>Workspaces &amp; roles</h3>
           <p>Multi-workspace tenancy with five roles — super admin, workspace admin, editor, writer and viewer — and a permission matrix behind every action.</p>
+                  <button type="button" class="try-link" data-try="roles">See what runs locally <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="fcard reveal">
           <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
           <h3>Briefs, voices &amp; presets</h3>
           <p>Project briefs capture audience, tone, format, keywords, key points and sources. Brand-voice profiles and prompt presets make the next draft start consistent.</p>
+                  <button type="button" class="try-link" data-try="brief">Try the brief form <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="fcard reveal">
           <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
           <h3>Markdown editor</h3>
           <p>Live word count, autosave through a JSON API, full version history with restore, and export to Markdown, HTML or plain text.</p>
+                  <button type="button" class="try-link" data-try="editor">Open the editor <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="fcard reveal">
           <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.3l4.5 7.2M18 8.3l-4.5 7.2"/></svg></div>
           <h3>Editorial workflow</h3>
           <p>Draft → in review → changes requested or approved → published. Publishing stays blocked until a piece is approved, so nothing slips out early.</p>
+                  <button type="button" class="try-link" data-try="workflow">Try the workflow <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="fcard reveal">
           <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.2 9.2c-.7-1-1.9-1.4-3.2-1.4-1.8 0-3.2 1-3.2 2.2 0 2.9 6.6 1.6 6.6 4 0 1.2-1.5 2.2-3.4 2.2-1.4 0-2.7-.6-3.4-1.6"/></svg></div>
           <h3>Credit billing</h3>
           <p>Monthly credit allowances with a usage ledger. Credits are charged atomically inside a transaction — a failed generation job charges nothing.</p>
+                  <button type="button" class="try-link" data-try="credits">See plans and credits <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="fcard reveal">
           <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
           <h3>Admin &amp; security</h3>
           <p>An admin console for users, workspaces, plans, jobs and audit logs — with CSRF protection, encrypted provider keys and prepared statements throughout.</p>
+                  <button type="button" class="try-link" data-try="admin">Read the honest limits <span aria-hidden="true">&rarr;</span></button>
         </article>
       </div>
     </div>
@@ -531,18 +560,22 @@ html.js .reveal.in{opacity:1;transform:none}
         <article class="step reveal">
           <h3>Brief</h3>
           <p>Create a project brief with audience, tone, format, keywords and sources, then attach a brand voice and a reusable prompt preset.</p>
+                  <button type="button" class="try-link" data-try="brief">Start with a brief <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="step reveal">
           <h3>Draft</h3>
           <p>Generate an outline or draft with the built-in local template assistant, or connect your own OpenAI-compatible provider key for real AI generation.</p>
+                  <button type="button" class="try-link" data-try="generate">Generate a template draft <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="step reveal">
           <h3>Review</h3>
           <p>Edit in Markdown with autosave and version history, then send it through review — changes requested, approval, and only then publishing.</p>
+                  <button type="button" class="try-link" data-try="workflow">Move a draft through review <span aria-hidden="true">&rarr;</span></button>
         </article>
         <article class="step reveal">
           <h3>Publish</h3>
           <p>Export to Markdown, HTML or plain text. Credits are charged atomically per job, and failed jobs charge nothing.</p>
+                  <button type="button" class="try-link" data-try="export">Export a draft as .md <span aria-hidden="true">&rarr;</span></button>
         </article>
       </div>
     </div>
@@ -555,7 +588,8 @@ html.js .reveal.in{opacity:1;transform:none}
       <h2 class="reveal">Simple monthly plans, priced in rupees</h2>
       <p class="sub reveal">Start free, then scale credits and workflow as your team grows. Every plan includes the Markdown editor and version history.</p>
       <div class="pgrid">
-        <article class="plan reveal">
+        <article class="plan reveal" data-plan-card="Free">
+          <span class="selected-tag">Selected</span>
           <h3>Free</h3>
           <p class="who">Try the workspace on your own.</p>
           <div class="price">₹0<small> / month</small></div>
@@ -565,9 +599,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Version history</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Local template generator</li>
           </ul>
-          <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+          <button type="button" class="btn btn-ghost" data-select-plan="Free" data-plan-price="₹0" data-plan-credits="10">Select Free</button>
         </article>
-        <article class="plan reveal">
+        <article class="plan reveal" data-plan-card="Starter">
+          <span class="selected-tag">Selected</span>
           <h3>Starter</h3>
           <p class="who">For a solo writer publishing regularly.</p>
           <div class="price">₹999<small> / month</small></div>
@@ -577,9 +612,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Brand voices</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Email support</li>
           </ul>
-          <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+          <button type="button" class="btn btn-ghost" data-select-plan="Starter" data-plan-price="₹999" data-plan-credits="60">Select Starter</button>
         </article>
-        <article class="plan hot reveal">
+        <article class="plan hot reveal" data-plan-card="Professional">
+          <span class="selected-tag">Selected</span>
           <span class="hot-tag">Most popular</span>
           <h3>Professional</h3>
           <p class="who">For teams with a real review process.</p>
@@ -590,9 +626,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI provider connection</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
           </ul>
-          <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+          <button type="button" class="btn btn-primary" data-select-plan="Professional" data-plan-price="₹2,499" data-plan-credits="250">Select Professional</button>
         </article>
-        <article class="plan reveal">
+        <article class="plan reveal" data-plan-card="Agency">
+          <span class="selected-tag">Selected</span>
           <h3>Agency</h3>
           <p class="who">For agencies writing for many clients.</p>
           <div class="price">₹4,999<small> / month</small></div>
@@ -602,10 +639,18 @@ html.js .reveal.in{opacity:1;transform:none}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>White-label exports</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dedicated support</li>
           </ul>
-          <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+          <button type="button" class="btn btn-ghost" data-select-plan="Agency" data-plan-price="₹4,999" data-plan-credits="800">Select Agency</button>
         </article>
       </div>
       <p class="price-note reveal">Plans are managed in the admin console with a credit ledger. No payment gateway is configured yet — billing rows are recorded as manual/pending and never pretend to be a gateway transaction.</p>
+      <div class="plan-summary reveal" id="planSummary" aria-live="polite">
+        <h3 id="planSummaryTitle">Selected plan: Free — ₹0 / month</h3>
+        <p id="planSummaryBody">10 generation credits per month (simulated in this browser demo — each template draft you generate uses 1 credit). Online checkout is not configured yet, so selecting a plan here charges nothing and takes no payment details.</p>
+        <div class="demo-actions">
+          <button type="button" class="demo-btn primary small" data-try="generate">Use credits in the demo</button>
+          <a class="demo-btn ghost small" href="https://github.com/shubhamgautambagde/ai-content-writing-platform" style="text-decoration:none">Get the source on GitHub</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -929,6 +974,61 @@ document.documentElement.classList.add('js');
     });
   }
 
+  /* ----- Plan selection + simulated credits ----- */
+  var PLAN_KEY = 'acwp_demo_plan_v1';
+  var planState = read(PLAN_KEY, null) ||
+    { name: 'Free', price: '₹0', credits: 10, used: 0 };
+  function creditsLeft() {
+    return Math.max(0, (planState.credits || 0) - (planState.used || 0));
+  }
+  function renderPlan() {
+    var pill = document.getElementById('creditPill');
+    if (pill) {
+      pill.textContent = planState.name + ' plan · ' + creditsLeft() + ' of ' +
+        planState.credits + ' credits left (simulated)';
+    }
+    document.querySelectorAll('[data-plan-card]').forEach(function (card) {
+      card.classList.toggle('selected',
+        card.getAttribute('data-plan-card') === planState.name);
+    });
+    document.querySelectorAll('[data-select-plan]').forEach(function (btn) {
+      var selected = btn.getAttribute('data-select-plan') === planState.name;
+      btn.textContent = selected
+        ? 'Selected: ' + planState.name
+        : 'Select ' + btn.getAttribute('data-select-plan');
+      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+    var title = document.getElementById('planSummaryTitle');
+    var body = document.getElementById('planSummaryBody');
+    if (title && body) {
+      title.textContent = 'Selected plan: ' + planState.name + ' — ' +
+        planState.price + ' / month';
+      body.textContent = planState.credits + ' generation credits per month, ' +
+        creditsLeft() + ' left (simulated in this browser demo — each template ' +
+        'draft you generate uses 1 credit; editing, saving versions and exporting ' +
+        'are free). Online checkout is not configured yet, so selecting a plan here ' +
+        'charges nothing and takes no payment details. To run this plan for real, ' +
+        'self-host the app from the source.';
+    }
+  }
+  function selectPlan(name, price, credits) {
+    planState = { name: name, price: price, credits: credits, used: 0 };
+    store(PLAN_KEY, planState);
+    renderPlan();
+  }
+  document.querySelectorAll('[data-select-plan]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectPlan(btn.getAttribute('data-select-plan'),
+        btn.getAttribute('data-plan-price'),
+        parseInt(btn.getAttribute('data-plan-credits'), 10) || 0);
+      showMsg(planState.name + ' plan selected (simulated, no charge). ' +
+        creditsLeft() + ' credits are ready in the demo above.');
+      var summary = document.getElementById('planSummary');
+      if (summary) summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+  renderPlan();
+
   /* ----- Brief → template draft ----- */
   document.getElementById('briefForm').addEventListener('submit', function (event) {
     event.preventDefault();
@@ -945,11 +1045,21 @@ document.documentElement.classList.add('js');
           'Save a version first if you want to keep it.')) {
       return;
     }
+    if (creditsLeft() <= 0) {
+      showMsg('No simulated credits left on the ' + planState.name +
+        ' plan. Select a bigger plan below to keep generating — it is a simulation, no charge.', true);
+      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    planState.used = (planState.used || 0) + 1;
+    store(PLAN_KEY, planState);
+    renderPlan();
     titleInput.value = capitalize(topic);
     editor.value = buildDraft(topic, audience, tone);
     setStatus('Draft', false);
     refresh();
-    showMsg('Template draft generated locally from your brief. Edit it, then save a version.');
+    showMsg('Template draft generated locally from your brief (1 credit used, ' +
+      creditsLeft() + ' left). Edit it, then save a version.');
     editor.focus();
   });
 
@@ -1009,6 +1119,26 @@ document.documentElement.classList.add('js');
       countWords(editor.value).toLocaleString('en-IN') + ' words, status: ' + status + ').');
   });
 
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    if (!editor.value.trim()) {
+      showMsg('There is nothing to copy yet — write or generate a draft first.', true);
+      editor.focus();
+      return;
+    }
+    function done() { showMsg('Draft copied to your clipboard.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(editor.value).then(done, function () {
+        editor.select();
+        document.execCommand('copy');
+        done();
+      });
+    } else {
+      editor.select();
+      document.execCommand('copy');
+      done();
+    }
+  });
+
   document.getElementById('clearBtn').addEventListener('click', function () {
     if (editor.value.trim() &&
         !window.confirm('Clear the current draft? Saved versions stay untouched.')) {
@@ -1020,6 +1150,155 @@ document.documentElement.classList.add('js');
     refresh();
     showMsg('Draft cleared. Saved versions are still in the list.');
     editor.focus();
+  });
+
+  /* ----- Interactive preview mockup + card actions ----- */
+  function scrollToId(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return el;
+  }
+  function focusSoon(el) {
+    if (el) window.setTimeout(function () { el.focus({ preventScroll: true }); }, 450);
+  }
+
+  var SAMPLE_DOCS = [
+    { title: 'Product launch post', status: 'In review',
+      meta: 'Brief: product launch · Brand voice: Warm & direct',
+      content: '# Introducing a calmer way to ship content\n\n' +
+        'Your team already knows what to say. The hard part is getting a draft ' +
+        'written, reviewed and approved without losing it in chat threads.\n\n' +
+        '## What changes\n\nBriefs, brand voices and review steps live in one ' +
+        'workspace, so every piece moves from draft to published in the open.\n\n' +
+        '[Sample document from the browser demo — edit it freely.]\n' },
+    { title: 'Onboarding email series', status: 'Draft',
+      meta: 'Brief: onboarding emails · Brand voice: Friendly',
+      content: '# Welcome — let us set up your workspace\n\n' +
+        'Email 1 (day 0): Welcome, and the one thing to do first.\n\n' +
+        'Email 2 (day 2): Invite your team and assign roles.\n\n' +
+        'Email 3 (day 5): Publish your first approved piece.\n\n' +
+        '[Sample document from the browser demo — edit it freely.]\n' },
+    { title: 'Landing page copy', status: 'Approved',
+      meta: 'Brief: landing page · Brand voice: Bold',
+      content: '# Brief it. Draft it. Publish it — together.\n\n' +
+        'A self-hosted content workspace for teams that write every week.\n\n' +
+        '- Project briefs and brand voices\n- Markdown editor with version history\n' +
+        '- Review and approval before publishing\n\n' +
+        '[Sample document from the browser demo — edit it freely.]\n' },
+    { title: 'Monthly newsletter', status: 'Published',
+      meta: 'Brief: monthly newsletter · Brand voice: Warm & direct',
+      content: '# This month in content ops\n\n' +
+        'Three small habits that keep a content calendar honest: one brief per ' +
+        'piece, one owner per draft, and one review pass before publishing.\n\n' +
+        '[Sample document from the browser demo — edit it freely.]\n' }
+  ];
+  document.querySelectorAll('[data-sample-doc]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var doc = SAMPLE_DOCS[parseInt(btn.getAttribute('data-sample-doc'), 10)];
+      if (!doc) return;
+      if (editor.value.trim() &&
+          !window.confirm('Load the sample "' + doc.title + '" into the demo editor? ' +
+            'Save a version first if you want to keep the current draft.')) return;
+      document.querySelectorAll('[data-sample-doc]').forEach(function (other) {
+        other.classList.toggle('active', other === btn);
+        other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+      });
+      var mockTitle = document.querySelector('.mock-title');
+      var mockMeta = document.querySelector('.mock-meta');
+      if (mockTitle) mockTitle.textContent = doc.title;
+      if (mockMeta) mockMeta.textContent = doc.meta + ' · Loaded in the demo below';
+      titleInput.value = doc.title;
+      editor.value = doc.content;
+      setStatus(doc.status, false);
+      refresh();
+      scrollToId('demo');
+      showMsg('Sample loaded: "' + doc.title + '" (' + doc.status +
+        '). Edit it, save a version, or export it as .md.');
+      focusSoon(editor);
+    });
+  });
+  document.querySelectorAll('[data-mock-status]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setStatus(btn.getAttribute('data-mock-status'), false);
+      autosave();
+      scrollToId('demo');
+      showMsg('Workflow status set to "' + status + '" in the demo editor.');
+    });
+  });
+
+  var suggestCard = document.getElementById('suggestCard');
+  var applyBtn = document.getElementById('applySuggestionBtn');
+  var dismissBtn = document.getElementById('dismissSuggestionBtn');
+  if (applyBtn) applyBtn.addEventListener('click', function () {
+    var note = '> Editing note (assistant suggestion): Tighten the opening — ' +
+      'lead with the reader\'s problem, then name the outcome in one line, ' +
+      'matched to your saved brand voice.\n\n';
+    if (editor.value.indexOf('Editing note (assistant suggestion)') >= 0) {
+      showMsg('That suggestion is already in your draft as an editing note.');
+    } else {
+      editor.value = note + editor.value;
+      refresh();
+      showMsg('Suggestion applied as an editing note at the top of your draft. ' +
+        'Rewrite the opening, then delete the note.');
+    }
+    scrollToId('demo');
+    focusSoon(editor);
+  });
+  if (dismissBtn && suggestCard) dismissBtn.addEventListener('click', function () {
+    suggestCard.style.display = 'none';
+    var dismissed = document.createElement('p');
+    dismissed.className = 'suggest-dismissed';
+    dismissed.textContent = 'Assistant suggestion dismissed. ';
+    var undo = document.createElement('button');
+    undo.type = 'button';
+    undo.textContent = 'Undo';
+    undo.addEventListener('click', function () {
+      suggestCard.style.display = '';
+      dismissed.remove();
+    });
+    dismissed.appendChild(undo);
+    suggestCard.parentNode.insertBefore(dismissed, suggestCard.nextSibling);
+  });
+
+  document.querySelectorAll('[data-try]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var action = btn.getAttribute('data-try');
+      if (action === 'brief') {
+        scrollToId('demo');
+        focusSoon(document.getElementById('briefTopic'));
+        showMsg('Write a brief: topic, audience and tone, then generate a template draft.');
+      } else if (action === 'editor') {
+        scrollToId('demo');
+        focusSoon(editor);
+        showMsg('This is the working Markdown editor — type and watch the live counts.');
+      } else if (action === 'workflow') {
+        scrollToId('demo');
+        focusSoon(document.querySelector('[data-status-btn="In review"]'));
+        showMsg('Move the draft through the workflow: Draft, In review, Approved, Published.');
+      } else if (action === 'roles') {
+        scrollToId('demo');
+        showMsg('This browser demo is single-user and local. Workspaces, the five ' +
+          'roles and permissions run in the self-hosted PHP + MySQL app.');
+      } else if (action === 'credits') {
+        scrollToId('pricing');
+      } else if (action === 'admin') {
+        scrollToId('faq');
+        var items = document.querySelectorAll('#faq details');
+        if (items.length) items[items.length - 1].open = true;
+      } else if (action === 'generate') {
+        scrollToId('demo');
+        var topic = document.getElementById('briefTopic');
+        if (!topic.value.trim()) {
+          topic.value = 'How small teams plan a content calendar';
+          document.getElementById('briefAudience').value = 'busy marketing managers';
+        }
+        document.getElementById('briefForm')
+          .dispatchEvent(new Event('submit', { cancelable: true }));
+      } else if (action === 'export') {
+        scrollToId('demo');
+        document.getElementById('exportBtn').click();
+      }
+    });
   });
 
   /* ----- Init: restore autosaved draft, or seed a sample ----- */
