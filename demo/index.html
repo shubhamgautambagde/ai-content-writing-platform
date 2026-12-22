@@ -3,58 +3,527 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Content Writing Platform — Demo</title>
-<meta name="description" content="Self-hosted team content writing workspace: briefs, brand voices, Markdown editor, review workflow and credit billing. PHP + MySQL.">
+<title>AI Content Writing Platform — Team Content Workspace Demo</title>
+<meta name="description" content="Self-hosted team content workspace: project briefs, brand voices, prompt presets, a Markdown editor with autosave and version history, editorial review workflow and credit billing. PHP + MySQL.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16233f;background:#f6f8fd}
-.banner{background:#fff3cd;color:#664d03;padding:12px 20px;text-align:center;font-size:15px;border-bottom:1px solid #ffe69c}
-header{background:linear-gradient(135deg,#2457d6,#123a94);color:#fff;padding:64px 20px;text-align:center}
-header h1{margin:0 0 12px;font-size:40px}header p{max-width:720px;margin:0 auto 24px;font-size:18px;opacity:.92}
-.btn{display:inline-block;background:#fff;color:#123a94;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;margin:4px}
-.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
-main{max-width:1080px;margin:0 auto;padding:40px 20px}
-h2{text-align:center;margin:40px 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 2px 10px rgba(18,58,148,.08)}
-.card h3{margin-top:0;color:#123a94}
-.price{font-size:32px;font-weight:700;color:#123a94}.price small{font-size:14px;color:#5a6b8c;font-weight:400}
-ul{padding-left:18px;line-height:1.7}
-footer{text-align:center;padding:32px 20px;color:#5a6b8c;font-size:14px}
+:root{
+  --ink:#131c33; --ink-2:#2b3857; --muted:#5b657d;
+  --paper:#fffaf1; --paper-2:#fff3df; --card:#ffffff;
+  --amber:#f59e0b; --orange:#ea580c; --orange-deep:#c2410c; --amber-deep:#b45309;
+  --line:#f0e2c8; --line-2:#e6e9f2;
+  --green:#15803d; --green-bg:#e7f6ec; --blue:#1d4ed8; --blue-bg:#e8efff;
+  --radius:18px; --shadow:0 24px 60px -24px rgba(180,83,9,.35),0 4px 16px rgba(19,28,51,.08);
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--orange-deep)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 18px;z-index:99;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,250,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:1.02rem}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--orange));display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(234,88,12,.6);flex:none}
+.brand small{display:block;font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep)}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--orange-deep)}
+.nav-cta{margin-left:6px}
+@media(max-width:820px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent}
+.btn svg{flex:none}
+.btn-primary{background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;box-shadow:0 14px 28px -10px rgba(234,88,12,.65)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 34px -10px rgba(234,88,12,.7)}
+.btn-ghost{background:rgba(255,255,255,.7);color:var(--ink);border-color:#e8d9ba}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--amber)}
+.btn-sm{padding:9px 20px;font-size:.92rem}
+.btn-navy{background:var(--ink);color:#fff}
+.btn-navy:hover{transform:translateY(-2px)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:76px 0 0;background:
+  radial-gradient(720px 420px at 12% -6%,rgba(245,158,11,.32),transparent 62%),
+  radial-gradient(820px 480px at 92% 4%,rgba(234,88,12,.24),transparent 62%),
+  linear-gradient(180deg,#fff6e6 0%,var(--paper) 78%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(180,83,9,.13) 1px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 0%,transparent 62%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);pointer-events:none}
+.hero-in{position:relative;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #f3d9a7;color:var(--amber-deep);font-weight:700;font-size:.86rem;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(180,83,9,.45)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.22);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.25)}50%{box-shadow:0 0 0 7px rgba(245,158,11,.08)}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.5rem,6vw,4.35rem);line-height:1.08;letter-spacing:-.015em;margin:26px auto 20px;max-width:15.5em}
+h1 .grad{background:linear-gradient(92deg,var(--amber-deep),var(--orange),#f59e0b,var(--orange-deep));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.lede{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--ink-2);max-width:44em;margin:0 auto 32px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-note{margin:18px auto 0;color:var(--muted);font-size:.93rem;max-width:40em}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px auto 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.86rem;font-weight:600;color:var(--ink-2)}
+
+/* ---------- Editor mockup ---------- */
+.mock-zone{position:relative;margin:58px auto 0;max-width:980px;padding-bottom:74px}
+.mock{position:relative;background:var(--card);border:1px solid #f0dfc0;border-radius:20px;box-shadow:var(--shadow);text-align:left;overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;background:#fff8ec;border-bottom:1px solid var(--line)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.mock-bar i:nth-child(1){background:#f87171}.mock-bar i:nth-child(2){background:#fbbf24}.mock-bar i:nth-child(3){background:#34d399}
+.mock-url{margin-left:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 14px;font-size:.8rem;color:var(--muted);font-weight:600}
+.mock-body{display:grid;grid-template-columns:228px 1fr;min-height:392px}
+.mock-side{background:#fdf6e9;border-right:1px solid var(--line);padding:20px 16px}
+.mock-side h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber-deep)}
+.mock-ws{font-weight:800;font-size:.95rem;margin-bottom:16px}
+.doc{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:11px;margin-bottom:5px}
+.doc b{display:block;font-size:.86rem;line-height:1.35}
+.doc span{font-size:.74rem;color:var(--muted)}
+.doc.active{background:#fff;box-shadow:0 4px 14px -6px rgba(180,83,9,.4);border:1px solid #f3d9a7}
+.doc-ic{width:28px;height:28px;flex:none;border-radius:8px;background:linear-gradient(135deg,#fde9c8,#fbd9a0);display:grid;place-items:center}
+.mock-main{padding:24px 28px 26px}
+.mock-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);background:#fff}
+.status i{width:7px;height:7px;border-radius:50%;background:#c3cad9;display:block}
+.status.on-draft{background:#fff4e0;border-color:#f3d9a7;color:var(--amber-deep)}.status.on-draft i{background:var(--amber)}
+.status.on-review{background:var(--blue-bg);border-color:#c7d7fe;color:var(--blue)}.status.on-review i{background:var(--blue)}
+.status.on-approved{background:var(--green-bg);border-color:#bfe6cc;color:var(--green)}.status.on-approved i{background:#22c55e}
+.status.on-published{background:var(--ink);border-color:var(--ink);color:#fff}.status.on-published i{background:var(--amber)}
+.mock-flow-arrow{color:#c9a86a;font-weight:700}
+.mock-title{font-family:var(--serif);font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+.mock-meta{font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.line{height:10px;border-radius:5px;background:#ece7da;margin-bottom:10px}
+.line.w92{width:92%}.line.w100{width:100%}.line.w78{width:78%}.line.w86{width:86%}.line.w64{width:64%}
+.line.hl{background:linear-gradient(90deg,#fde9c8,#fbe3b8)}
+.suggest{margin-top:18px;border:1.5px dashed #f0c67e;background:linear-gradient(180deg,#fffaf0,#fff6e4);border-radius:14px;padding:15px 17px}
+.suggest-head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.88rem;color:var(--amber-deep);margin-bottom:6px}
+.suggest p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.suggest-actions{display:flex;gap:9px;margin-top:12px}
+.mini-btn{font-size:.8rem;font-weight:700;padding:6px 15px;border-radius:999px}
+.mini-btn.fill{background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff}
+.mini-btn.out{border:1.5px solid #ecd3a4;color:var(--amber-deep);background:#fff}
+.badge{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;font-weight:700;font-size:.86rem;box-shadow:0 18px 36px -14px rgba(180,83,9,.45);z-index:2}
+.badge small{display:block;font-weight:600;color:var(--muted);font-size:.74rem}
+.badge-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none}
+.badge-voice{top:34px;left:-56px;animation:float 5.5s ease-in-out infinite}
+.badge-history{bottom:118px;right:-52px;animation:float 6.5s ease-in-out infinite reverse}
+.badge-save{bottom:26px;left:-34px;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:1080px){.badge-voice{left:6px}.badge-history{right:6px}.badge-save{left:10px}}
+@media(max-width:720px){
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{display:none}
+  .mock-main{padding:20px}
+  .badge{position:static;margin:12px 6px 0;display:inline-flex;animation:none}
+  .mock-zone{padding-bottom:40px;text-align:center}
+  .mock{text-align:left}
+}
+
+/* ---------- Sections ---------- */
+section{padding:86px 0}
+.eyebrow{text-align:center;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--orange-deep);margin:0 0 12px}
+h2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;text-align:center;margin:0 auto 14px;max-width:20em;letter-spacing:-.01em}
+.sub{text-align:center;color:var(--muted);max-width:42em;margin:0 auto 48px;font-size:1.05rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Features */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:920px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.fcard:hover{transform:translateY(-6px);border-color:#f0c67e;box-shadow:0 26px 44px -22px rgba(180,83,9,.45)}
+.fic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#fef0d3,#fde2b8);display:grid;place-items:center;margin-bottom:18px}
+.fcard h3{margin:0 0 9px;font-size:1.13rem;letter-spacing:-.01em}
+.fcard p{margin:0;color:var(--muted);font-size:.97rem}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+@media(max-width:920px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:linear-gradient(180deg,#fff,#fffaf1);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px 26px}
+.step::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--amber),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:14px}
+.step h3{margin:0 0 8px;font-size:1.08rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Pricing */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+@media(max-width:1020px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.plan{position:relative;background:var(--card);border:1.5px solid var(--line-2);border-radius:20px;padding:32px 26px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 28px 48px -24px rgba(19,28,51,.3)}
+.plan h3{margin:0 0 6px;font-size:1.05rem;letter-spacing:.02em}
+.plan .who{color:var(--muted);font-size:.9rem;margin:0 0 20px;min-height:2.9em}
+.price{font-family:var(--serif);font-size:2.55rem;font-weight:700;line-height:1}
+.price small{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--ink-2)}
+.plan li svg{flex:none;margin-top:3px}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot{background:linear-gradient(180deg,#fff8ec,#fff);border:2px solid var(--amber);box-shadow:0 30px 56px -24px rgba(234,88,12,.5)}
+.plan.hot .price{background:linear-gradient(92deg,var(--amber-deep),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hot-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(234,88,12,.7)}
+.price-note{text-align:center;color:var(--muted);margin:34px auto 0;max-width:46em;font-size:.95rem}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 24px;transition:border-color .2s}
+details[open]{border-color:#f0c67e}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;font-weight:400;color:var(--orange-deep);flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted)}
+
+/* CTA + footer */
+.cta{background:radial-gradient(640px 320px at 85% -20%,rgba(245,158,11,.4),transparent 60%),radial-gradient(520px 300px at 8% 115%,rgba(234,88,12,.35),transparent 60%),var(--ink);color:#fff;border-radius:28px;padding:64px 40px;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#c6cee2;max-width:38em;margin:0 auto 32px;font-size:1.05rem}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:#46537a}
+.cta .btn-ghost:hover{border-color:var(--amber)}
+footer{padding:52px 0 44px;border-top:1px solid var(--line);background:#fff}
+.foot{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.foot p{margin:0;color:var(--muted);font-size:.92rem}
+.foot nav{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
+.foot nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.93rem}
+.foot nav a:hover{color:var(--orange-deep)}
+@media(max-width:720px){.foot nav{margin-left:0}}
+
+/* Reveal */
+html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<div class="banner"><strong>Static demo only.</strong> This page shows the product and pricing. The full application is PHP + MySQL and needs its own hosting — it does not run on GitHub Pages.</div>
-<header>
-<h1>AI Content Writing Platform</h1>
-<p>Brief, draft, review and publish marketing content in one workspace — project briefs, brand-voice profiles, a Markdown editor with version history, and a team approval workflow.</p>
-<a class="btn" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">View source on GitHub</a>
-<a class="btn alt" href="#pricing">See pricing</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="AI Content Writing Platform — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      <span>Content Platform<small>AI Writing Workspace</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Honest limits</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">View source</a>
+  </div>
 </header>
-<main>
-<h2>How it works</h2>
-<div class="grid">
-<div class="card"><h3>1. Brief</h3><p>Create a project brief with audience, tone, format, keywords and sources. Save reusable prompt presets and brand voices.</p></div>
-<div class="card"><h3>2. Draft</h3><p>Generate an outline or draft with the built-in local template assistant, or connect your own OpenAI-compatible provider key.</p></div>
-<div class="card"><h3>3. Review</h3><p>Edit in Markdown with autosave and version history, then move through review, changes requested, approval and publishing.</p></div>
-<div class="card"><h3>4. Publish</h3><p>Export to Markdown, HTML or plain text. Credits are charged atomically — failed jobs charge nothing.</p></div>
-</div>
-<h2>Features</h2>
-<div class="grid">
-<div class="card"><h3>Team workspaces</h3><p>Multi-workspace tenancy with five roles — super admin, workspace admin, editor, writer and viewer.</p></div>
-<div class="card"><h3>Editorial workflow</h3><p>Draft to in-review to approved to published, with publishing blocked until approval.</p></div>
-<div class="card"><h3>Credits &amp; plans</h3><p>Monthly credit allowances, usage ledger and an admin plan editor.</p></div>
-<div class="card"><h3>Self-hosted &amp; secure</h3><p>Plain PHP 8.1+ and MySQL, no framework. CSRF protection, encrypted provider keys, audit log.</p></div>
-</div>
-<h2 id="pricing">Pricing</h2>
-<div class="grid">
-<div class="card"><h3>Free</h3><div class="price">₹0<small> / month</small></div><ul><li>10 generation credits / month</li><li>Markdown editor</li><li>Version history</li><li>Local template generator</li></ul></div>
-<div class="card"><h3>Starter</h3><div class="price">₹999<small> / month</small></div><ul><li>60 generation credits / month</li><li>All editor features</li><li>Brand voices</li><li>Email support</li></ul></div>
-<div class="card"><h3>Professional</h3><div class="price">₹2,499<small> / month</small></div><ul><li>250 generation credits / month</li><li>Review workflow</li><li>AI provider connection</li><li>Priority support</li></ul></div>
-<div class="card"><h3>Agency</h3><div class="price">₹4,999<small> / month</small></div><ul><li>800 generation credits / month</li><li>Multiple seats</li><li>White-label exports</li><li>Dedicated support</li></ul></div>
-</div>
-<h2>Honest limits</h2>
-<div class="card"><p>The built-in generator is a clearly labeled local template assistant, not real AI. Real AI generation works only after you connect your own authorized OpenAI-compatible provider key. No payment gateway is configured — billing rows are recorded as manual/pending and never pretend to be a gateway transaction. Email uses a log transport until real SMTP is configured.</p></div>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <div class="hero" id="top">
+    <div class="wrap hero-in">
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Static demo — the full PHP + MySQL app needs its own hosting</p>
+      <h1>Brief it. Draft it. <span class="grad">Publish it — together.</span></h1>
+      <p class="lede">A self-hosted content workspace for teams: project briefs, brand voices and prompt presets feed a Markdown editor with autosave and version history, and every piece moves through review and approval before it can be published.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36 1.04 0 2.16-.01.01 0 1.06 0 2.38 0 .32.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          View source on GitHub
+        </a>
+        <a class="btn btn-ghost" href="#pricing">See pricing
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="hero-note">This page is a static preview of the product and its pricing. It does not run the application — the real workspace is plain PHP and MySQL that you host yourself.</p>
+      <ul class="chips">
+        <li>PHP 8.1+ &amp; MySQL</li>
+        <li>No framework, no build step</li>
+        <li>Multi-workspace teams</li>
+        <li>Self-hosted, your data</li>
+      </ul>
+
+      <!-- Editor mockup -->
+      <div class="mock-zone reveal">
+        <div class="mock" role="img" aria-label="Preview of the writing editor: a documents sidebar, a draft article with an assistant suggestion card, and workflow status pills from Draft to Published.">
+          <div aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">your-domain.com/workspace/editor</span></div>
+            <div class="mock-body">
+              <aside class="mock-side">
+                <h4>Workspace</h4>
+                <div class="mock-ws">Marketing Team</div>
+                <div class="doc active">
+                  <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
+                  <span><b>Product launch post</b><span>In review · Editor</span></span>
+                </div>
+                <div class="doc">
+                  <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
+                  <span><b>Onboarding email series</b><span>Draft · Writer</span></span>
+                </div>
+                <div class="doc">
+                  <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
+                  <span><b>Landing page copy</b><span>Approved · Editor</span></span>
+                </div>
+                <div class="doc">
+                  <span class="doc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></span>
+                  <span><b>Monthly newsletter</b><span>Published</span></span>
+                </div>
+              </aside>
+              <div class="mock-main">
+                <div class="mock-top">
+                  <span class="status on-draft"><i></i>Draft</span><span class="mock-flow-arrow">→</span>
+                  <span class="status on-review"><i></i>In review</span><span class="mock-flow-arrow">→</span>
+                  <span class="status on-approved"><i></i>Approved</span><span class="mock-flow-arrow">→</span>
+                  <span class="status on-published"><i></i>Published</span>
+                </div>
+                <p class="mock-title">Introducing a calmer way to ship content</p>
+                <p class="mock-meta">Brief: product launch · Brand voice: Warm &amp; direct · 842 words · Autosaved just now</p>
+                <div class="line w100"></div>
+                <div class="line w92"></div>
+                <div class="line hl w86"></div>
+                <div class="line w78"></div>
+                <div class="suggest">
+                  <div class="suggest-head">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8L19 20.6l-.8-2-2-.8 2-.8Z"/></svg>
+                    Assistant suggestion
+                  </div>
+                  <p>Tighten the opening: lead with the reader&rsquo;s problem, then name the outcome in one line — matched to your saved brand voice.</p>
+                  <div class="suggest-actions"><span class="mini-btn fill">Apply rewrite</span><span class="mini-btn out">Dismiss</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="badge badge-voice" aria-hidden="true">
+          <span class="badge-ic" style="background:#fef0d3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4h4l5 5V5L8 10H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+          <span>Brand voice<small>Saved tone profiles</small></span>
+        </div>
+        <div class="badge badge-history" aria-hidden="true">
+          <span class="badge-ic" style="background:#e8efff"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span>Version history<small>Restore any draft</small></span>
+        </div>
+        <div class="badge badge-save" aria-hidden="true">
+          <span class="badge-ic" style="background:#e7f6ec"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>Autosave on<small>Every edit kept safe</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow reveal">Inside the workspace</p>
+      <h2 class="reveal">Everything a content team needs, in one place</h2>
+      <p class="sub reveal">Projects, briefs, drafting, review and billing live together — scoped per workspace, so each team only ever sees its own work.</p>
+      <div class="fgrid">
+        <article class="fcard reveal">
+          <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <h3>Workspaces &amp; roles</h3>
+          <p>Multi-workspace tenancy with five roles — super admin, workspace admin, editor, writer and viewer — and a permission matrix behind every action.</p>
+        </article>
+        <article class="fcard reveal">
+          <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
+          <h3>Briefs, voices &amp; presets</h3>
+          <p>Project briefs capture audience, tone, format, keywords, key points and sources. Brand-voice profiles and prompt presets make the next draft start consistent.</p>
+        </article>
+        <article class="fcard reveal">
+          <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>Markdown editor</h3>
+          <p>Live word count, autosave through a JSON API, full version history with restore, and export to Markdown, HTML or plain text.</p>
+        </article>
+        <article class="fcard reveal">
+          <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.3l4.5 7.2M18 8.3l-4.5 7.2"/></svg></div>
+          <h3>Editorial workflow</h3>
+          <p>Draft → in review → changes requested or approved → published. Publishing stays blocked until a piece is approved, so nothing slips out early.</p>
+        </article>
+        <article class="fcard reveal">
+          <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.2 9.2c-.7-1-1.9-1.4-3.2-1.4-1.8 0-3.2 1-3.2 2.2 0 2.9 6.6 1.6 6.6 4 0 1.2-1.5 2.2-3.4 2.2-1.4 0-2.7-.6-3.4-1.6"/></svg></div>
+          <h3>Credit billing</h3>
+          <p>Monthly credit allowances with a usage ledger. Credits are charged atomically inside a transaction — a failed generation job charges nothing.</p>
+        </article>
+        <article class="fcard reveal">
+          <div class="fic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
+          <h3>Admin &amp; security</h3>
+          <p>An admin console for users, workspaces, plans, jobs and audit logs — with CSRF protection, encrypted provider keys and prepared statements throughout.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how" class="alt">
+    <div class="wrap">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal">From blank page to published, in four steps</h2>
+      <p class="sub reveal">The same path every document takes — structured enough for a team, light enough for a solo writer.</p>
+      <div class="steps">
+        <article class="step reveal">
+          <h3>Brief</h3>
+          <p>Create a project brief with audience, tone, format, keywords and sources, then attach a brand voice and a reusable prompt preset.</p>
+        </article>
+        <article class="step reveal">
+          <h3>Draft</h3>
+          <p>Generate an outline or draft with the built-in local template assistant, or connect your own OpenAI-compatible provider key for real AI generation.</p>
+        </article>
+        <article class="step reveal">
+          <h3>Review</h3>
+          <p>Edit in Markdown with autosave and version history, then send it through review — changes requested, approval, and only then publishing.</p>
+        </article>
+        <article class="step reveal">
+          <h3>Publish</h3>
+          <p>Export to Markdown, HTML or plain text. Credits are charged atomically per job, and failed jobs charge nothing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow reveal">Pricing</p>
+      <h2 class="reveal">Simple monthly plans, priced in rupees</h2>
+      <p class="sub reveal">Start free, then scale credits and workflow as your team grows. Every plan includes the Markdown editor and version history.</p>
+      <div class="pgrid">
+        <article class="plan reveal">
+          <h3>Free</h3>
+          <p class="who">Try the workspace on your own.</p>
+          <div class="price">₹0<small> / month</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 generation credits / month</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Markdown editor</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Version history</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Local template generator</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Starter</h3>
+          <p class="who">For a solo writer publishing regularly.</p>
+          <div class="price">₹999<small> / month</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>60 generation credits / month</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All editor features</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Brand voices</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Email support</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+        </article>
+        <article class="plan hot reveal">
+          <span class="hot-tag">Most popular</span>
+          <h3>Professional</h3>
+          <p class="who">For teams with a real review process.</p>
+          <div class="price">₹2,499<small> / month</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>250 generation credits / month</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Review workflow</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI provider connection</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Agency</h3>
+          <p class="who">For agencies writing for many clients.</p>
+          <div class="price">₹4,999<small> / month</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>800 generation credits / month</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Multiple seats</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>White-label exports</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dedicated support</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">Get the source</a>
+        </article>
+      </div>
+      <p class="price-note reveal">Plans are managed in the admin console with a credit ledger. No payment gateway is configured yet — billing rows are recorded as manual/pending and never pretend to be a gateway transaction.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ / HONEST LIMITS ================= -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <p class="eyebrow reveal">Honest limits</p>
+      <h2 class="reveal">What this demo is — and is not</h2>
+      <p class="sub reveal">No fine print tricks. Here is exactly where the boundaries of this MVP sit.</p>
+      <div class="faq">
+        <details class="reveal">
+          <summary>Is the built-in generator real AI?</summary>
+          <p>No. The built-in generator is a clearly labeled local template assistant — an offline skeleton generator, not an AI model. The interface and its output say so. It is useful for outlines and structure, not a substitute for a language model.</p>
+        </details>
+        <details class="reveal">
+          <summary>How do I get real AI generation?</summary>
+          <p>Connect your own authorized OpenAI-compatible provider key in Settings. The connector includes a connection test, key masking and encrypted storage, and stays safely disabled until you configure and enable it.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can I pay for a plan online?</summary>
+          <p>Not through a gateway yet. Billing is an MVP ledger: plan changes record manual/pending transactions, and no gateway tokens, receipts or webhooks are faked. Credits, allowances and the usage ledger themselves are fully enforced.</p>
+        </details>
+        <details class="reveal">
+          <summary>Does email work out of the box?</summary>
+          <p>Email uses a log transport until real SMTP is configured — messages are written to a log file instead of being sent. Wire up your SMTP details in the configuration to send for real.</p>
+        </details>
+        <details class="reveal">
+          <summary>What do I need to run it?</summary>
+          <p>PHP 8.1 or newer and MySQL 8.0+ (or MariaDB 10.6+), on Apache or Nginx — shared PHP hosting works. There is no framework, no Composer packages and no build step, and a web installer wizard sets up the database and first admin. This GitHub Pages page is only a static preview; the app itself needs that hosting.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Run your content desk on your own server</h2>
+        <p>Clone the repository, point it at PHP and MySQL, and the installer does the rest — workspaces, briefs, editor, review workflow and credits included.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">View source on GitHub</a>
+          <a class="btn btn-ghost" href="#pricing">Compare plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>AI Content Writing Platform — self-hosted PHP + MySQL. <a href="https://github.com/shubhamgautambagde/ai-content-writing-platform">GitHub repository</a></footer>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="AI Content Writing Platform — back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      <span>Content Platform<small>AI Writing Workspace</small></span>
+    </a>
+    <p>AI Content Writing Platform — self-hosted PHP + MySQL. Static demo page; the application needs its own hosting.</p>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Honest limits</a>
+      <a href="https://github.com/shubhamgautambagde/ai-content-writing-platform">GitHub repository</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
