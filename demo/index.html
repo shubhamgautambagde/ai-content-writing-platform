@@ -36,6 +36,7 @@ a{color:var(--orange-deep)}
 .nav-links a:hover{color:var(--orange-deep)}
 .nav-cta{margin-left:6px}
 @media(max-width:820px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+@media(max-width:560px){.nav-in{gap:14px}.brand{font-size:.95rem;white-space:nowrap}.brand small{letter-spacing:.08em;font-size:.6rem}.nav-cta{white-space:nowrap;padding:9px 16px}}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent}
@@ -190,6 +191,76 @@ footer{padding:52px 0 44px;border-top:1px solid var(--line);background:#fff}
 .foot nav a:hover{color:var(--orange-deep)}
 @media(max-width:720px){.foot nav{margin-left:0}}
 
+/* ---------- Interactive browser demo ---------- */
+.demo-sec{background:linear-gradient(180deg,#fff8ec,#fffaf1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo-shell{max-width:1080px;margin:0 auto;background:var(--card);border:1px solid #f0dfc0;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.demo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;background:#fff8ec;border-bottom:1px solid var(--line)}
+.demo-bar strong{font-size:.98rem}
+.demo-tag{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-deep);background:#fff;border:1px solid #f3d9a7;border-radius:999px;padding:5px 12px}
+.demo-bar .demo-note{margin-left:auto;color:var(--muted);font-size:.85rem}
+.demo-grid{display:grid;grid-template-columns:320px 1fr;min-height:560px}
+.demo-side{background:#fdf6e9;border-right:1px solid var(--line);padding:24px 22px}
+.demo-side h3,.demo-main h3{margin:0 0 4px;font-size:1.02rem;letter-spacing:-.01em}
+.demo-side .hint,.demo-main .hint{margin:0 0 18px;color:var(--muted);font-size:.88rem}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px;color:var(--ink-2)}
+.field input,.field select,.title-input{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1.5px solid #e8d9ba;border-radius:11px;padding:10px 13px}
+.field input:focus,.field select:focus,.title-input:focus,.editor:focus{outline:3px solid rgba(245,158,11,.45);outline-offset:1px;border-color:var(--amber)}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.demo-btn:hover{transform:translateY(-1px)}
+.demo-btn.primary{background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;box-shadow:0 12px 24px -10px rgba(234,88,12,.65)}
+.demo-btn.ghost{background:#fff;color:var(--ink);border-color:#e8d9ba}
+.demo-btn.ghost:hover{border-color:var(--amber)}
+.demo-btn.small{width:auto;padding:8px 16px;font-size:.87rem}
+.template-note{margin:14px 0 0;font-size:.84rem;color:var(--amber-deep);background:#fffaf0;border:1.5px dashed #f0c67e;border-radius:12px;padding:11px 13px}
+.versions{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.versions h3{margin-bottom:10px}
+.version-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;max-height:280px;overflow:auto}
+.version-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.version-item b{display:block;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
+.version-item span{display:block;font-size:.76rem;color:var(--muted);margin:2px 0 8px}
+.version-actions{display:flex;gap:7px}
+.version-actions button{font:inherit;font-size:.78rem;font-weight:700;border-radius:999px;padding:5px 12px;cursor:pointer;border:1.5px solid #ecd3a4;background:#fff;color:var(--amber-deep)}
+.version-actions button:hover{border-color:var(--amber)}
+.version-actions button.danger{color:#b91c1c;border-color:#fecaca}
+.version-empty{color:var(--muted);font-size:.88rem;margin:0}
+.demo-main{padding:24px 26px 26px;min-width:0}
+.demo-main-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.demo-main-top>div:first-child{flex:1;min-width:200px}
+.status-badge{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:800;padding:7px 14px;border-radius:999px;border:1px solid #f3d9a7;background:#fff4e0;color:var(--amber-deep);white-space:nowrap}
+.status-badge i{width:8px;height:8px;border-radius:50%;background:var(--amber);display:block}
+.status-badge[data-status="In review"]{background:var(--blue-bg);border-color:#c7d7fe;color:var(--blue)}
+.status-badge[data-status="In review"] i{background:var(--blue)}
+.status-badge[data-status="Approved"]{background:var(--green-bg);border-color:#bfe6cc;color:var(--green)}
+.status-badge[data-status="Approved"] i{background:#22c55e}
+.status-badge[data-status="Published"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.title-input{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:12px}
+.workflow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.workflow-label{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-deep);margin-right:4px}
+.workflow button{font:inherit;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line-2);background:#fff;color:var(--muted)}
+.workflow button:hover{border-color:var(--amber);color:var(--ink)}
+.workflow button[aria-pressed="true"]{background:linear-gradient(135deg,var(--amber),var(--orange));border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(234,88,12,.7)}
+.workflow .arrow{color:#c9a86a;font-weight:700;font-size:.85rem}
+.editor{width:100%;min-height:320px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.93rem;line-height:1.65;color:var(--ink);background:#fffdf8;border:1.5px solid #e8d9ba;border-radius:14px;padding:16px 18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:#fffaf1;border:1px solid var(--line);border-radius:12px;padding:8px 16px;font-size:.86rem;color:var(--muted)}
+.stat b{color:var(--ink);font-size:1rem}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.demo-msg{margin:14px 0 0;font-size:.9rem;color:var(--green);font-weight:600;min-height:1.4em}
+.demo-msg.error{color:#b91c1c}
+.demo-footnote{max-width:1080px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:.92rem}
+@media(max-width:860px){
+  .demo-grid{grid-template-columns:1fr}
+  .demo-side{border-right:0;border-bottom:1px solid var(--line)}
+  .demo-bar .demo-note{margin-left:0}
+}
+@media(max-width:560px){
+  .demo-main{padding:20px 18px 22px}
+  .demo-side{padding:20px 18px}
+  .editor{min-height:280px}
+  .demo-actions .demo-btn{flex:1}
+}
+
 /* Reveal */
 html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 html.js .reveal.in{opacity:1;transform:none}
@@ -212,6 +283,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <span>Content Platform<small>AI Writing Workspace</small></span>
     </a>
     <nav class="nav-links" aria-label="Page sections">
+      <a href="#demo">Try the demo</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -225,7 +297,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <!-- ================= HERO ================= -->
   <div class="hero" id="top">
     <div class="wrap hero-in">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Static demo — the full PHP + MySQL app needs its own hosting</p>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Working browser demo below — the full PHP + MySQL app needs its own hosting</p>
       <h1>Brief it. Draft it. <span class="grad">Publish it — together.</span></h1>
       <p class="lede">A self-hosted content workspace for teams: project briefs, brand voices and prompt presets feed a Markdown editor with autosave and version history, and every piece moves through review and approval before it can be published.</p>
       <div class="hero-ctas">
@@ -233,11 +305,11 @@ html.js .reveal.in{opacity:1;transform:none}
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36 1.04 0 2.16-.01.01 0 1.06 0 2.38 0 .32.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
           View source on GitHub
         </a>
-        <a class="btn btn-ghost" href="#pricing">See pricing
+        <a class="btn btn-ghost" href="#demo">Try the working demo
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <p class="hero-note">This page is a static preview of the product and its pricing. It does not run the application — the real workspace is plain PHP and MySQL that you host yourself.</p>
+      <p class="hero-note">Try the working browser demo below — it runs entirely on this page. It is not the full application: the real workspace is plain PHP and MySQL that you host yourself.</p>
       <ul class="chips">
         <li>PHP 8.1+ &amp; MySQL</li>
         <li>No framework, no build step</li>
@@ -311,6 +383,102 @@ html.js .reveal.in{opacity:1;transform:none}
       </div>
     </div>
   </div>
+
+  <!-- ================= INTERACTIVE BROWSER DEMO ================= -->
+  <section id="demo" class="demo-sec">
+    <div class="wrap">
+      <p class="eyebrow reveal">Working browser demo</p>
+      <h2 class="reveal">Try the editor, right here in your browser</h2>
+      <p class="sub reveal">Generate a template draft from a short brief, edit it, move it through the workflow, save versions and export Markdown. Everything runs locally on this page — nothing is sent to a server.</p>
+
+      <div class="demo-shell reveal">
+        <div class="demo-bar">
+          <strong>Content workspace</strong>
+          <span class="demo-tag">Browser demo</span>
+          <span class="demo-note">Saved only in this browser (localStorage)</span>
+        </div>
+        <div class="demo-grid">
+          <div class="demo-side">
+            <h3>1. Write a brief</h3>
+            <p class="hint">Tell the local template assistant what you are writing.</p>
+            <form id="briefForm" novalidate>
+              <div class="field">
+                <label for="briefTopic">Topic</label>
+                <input id="briefTopic" type="text" placeholder="e.g. How small teams plan a content calendar" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="briefAudience">Audience</label>
+                <input id="briefAudience" type="text" placeholder="e.g. busy marketing managers" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="briefTone">Tone</label>
+                <select id="briefTone">
+                  <option>Warm and direct</option>
+                  <option>Professional</option>
+                  <option>Friendly</option>
+                  <option>Bold</option>
+                  <option>Educational</option>
+                </select>
+              </div>
+              <button class="demo-btn primary" type="submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4Z"/></svg>
+                Generate template draft
+              </button>
+            </form>
+            <p class="template-note"><strong>Honest label:</strong> this is a local template assistant, not real AI. It builds a structured outline from your brief in your browser. Real AI generation needs your own provider key in the self-hosted app.</p>
+
+            <div class="versions">
+              <h3>Saved versions</h3>
+              <p class="version-empty" id="versionEmpty">No saved versions yet. Write something, then choose &ldquo;Save version&rdquo;.</p>
+              <ul class="version-list" id="versionList"></ul>
+            </div>
+          </div>
+
+          <div class="demo-main">
+            <div class="demo-main-top">
+              <div>
+                <h3>2. Edit your draft</h3>
+                <p class="hint">Markdown editor with live counts. Your current draft autosaves in this browser.</p>
+              </div>
+              <span class="status-badge" id="statusBadge" data-status="Draft"><i aria-hidden="true"></i><span id="statusBadgeText">Draft</span></span>
+            </div>
+
+            <label class="workflow-label" for="docTitle" style="display:block;margin-bottom:6px">Document title</label>
+            <input class="title-input" id="docTitle" type="text" value="Untitled draft" autocomplete="off">
+
+            <div class="workflow" role="group" aria-label="Workflow status">
+              <span class="workflow-label">Status</span>
+              <button type="button" data-status-btn="Draft" aria-pressed="true">Draft</button><span class="arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" data-status-btn="In review" aria-pressed="false">In review</button><span class="arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" data-status-btn="Approved" aria-pressed="false">Approved</button><span class="arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" data-status-btn="Published" aria-pressed="false">Published</button>
+            </div>
+
+            <label class="workflow-label" for="editor" style="display:block;margin-bottom:6px">Draft (Markdown)</label>
+            <textarea class="editor" id="editor" spellcheck="true" aria-describedby="statsLine"></textarea>
+
+            <div class="stats" id="statsLine" aria-live="polite">
+              <span class="stat"><b id="statWords">0</b> words</span>
+              <span class="stat"><b id="statChars">0</b> characters</span>
+              <span class="stat"><b id="statReading">0 min</b> reading time</span>
+              <span class="stat" id="statSaved">Not saved yet</span>
+            </div>
+
+            <div class="demo-actions">
+              <button class="demo-btn primary small" type="button" id="saveVersionBtn">Save version</button>
+              <button class="demo-btn ghost small" type="button" id="exportBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+                Export .md
+              </button>
+              <button class="demo-btn ghost small" type="button" id="clearBtn">Clear draft</button>
+            </div>
+            <p class="demo-msg" id="demoMsg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <p class="demo-footnote reveal">This browser demo stores your draft and versions only in this browser&rsquo;s localStorage — clear your browser data and they are gone. The full app adds workspaces, team roles, review permissions, credits and optional real AI through your own provider key.</p>
+    </div>
+  </section>
 
   <!-- ================= FEATURES ================= -->
   <section id="features">
@@ -466,7 +634,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </details>
         <details class="reveal">
           <summary>What do I need to run it?</summary>
-          <p>PHP 8.1 or newer and MySQL 8.0+ (or MariaDB 10.6+), on Apache or Nginx — shared PHP hosting works. There is no framework, no Composer packages and no build step, and a web installer wizard sets up the database and first admin. This GitHub Pages page is only a static preview; the app itself needs that hosting.</p>
+          <p>PHP 8.1 or newer and MySQL 8.0+ (or MariaDB 10.6+), on Apache or Nginx — shared PHP hosting works. There is no framework, no Composer packages and no build step, and a web installer wizard sets up the database and first admin. The demo on this page runs only in your browser; the full app itself needs that hosting.</p>
         </details>
       </div>
     </div>
@@ -495,7 +663,7 @@ html.js .reveal.in{opacity:1;transform:none}
       </span>
       <span>Content Platform<small>AI Writing Workspace</small></span>
     </a>
-    <p>AI Content Writing Platform — self-hosted PHP + MySQL. Static demo page; the application needs its own hosting.</p>
+    <p>AI Content Writing Platform — self-hosted PHP + MySQL. Working browser demo; the full application needs its own hosting.</p>
     <nav aria-label="Footer">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
@@ -523,6 +691,367 @@ document.documentElement.classList.add('js');
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------- Interactive browser demo (local only, no server, no AI) ---------- */
+(function () {
+  'use strict';
+  var CURRENT_KEY = 'acwp_demo_current_v1';
+  var VERSIONS_KEY = 'acwp_demo_versions_v1';
+  var STATUSES = ['Draft', 'In review', 'Approved', 'Published'];
+
+  function countWords(text) {
+    var trimmed = String(text || '').trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }
+  function formatReadingTime(words) {
+    if (!words) return '0 min';
+    var minutes = words / 200;
+    return minutes < 1 ? '<1 min' : Math.ceil(minutes) + ' min';
+  }
+  function slugify(text) {
+    var slug = String(text || '').toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return slug || 'untitled-draft';
+  }
+  function capitalize(text) {
+    text = String(text || '').trim();
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+  }
+
+  var TONES = {
+    'Warm and direct': {
+      opening: 'Let us keep this simple and useful.',
+      voice: 'clear, warm and to the point',
+      cta: 'Start with the first step today, and keep it small enough to finish.'
+    },
+    'Professional': {
+      opening: 'This guide sets out a practical, structured approach.',
+      voice: 'precise, credible and measured',
+      cta: 'Review the steps with your team and assign an owner to each one.'
+    },
+    'Friendly': {
+      opening: 'Good news: this is easier than it looks.',
+      voice: 'relaxed, encouraging and jargon-free',
+      cta: 'Pick one idea, try it this week, and tell us how it went.'
+    },
+    'Bold': {
+      opening: 'Stop guessing. Here is what actually works.',
+      voice: 'direct, confident and no-nonsense',
+      cta: 'Do the first step now — momentum beats a perfect plan.'
+    },
+    'Educational': {
+      opening: 'Before the how, it helps to understand the why.',
+      voice: 'step-by-step, explanatory and example-led',
+      cta: 'Work through each section in order, and check your understanding as you go.'
+    }
+  };
+
+  function buildDraft(topic, audience, tone) {
+    topic = String(topic || '').trim();
+    audience = String(audience || '').trim() || 'your readers';
+    var style = TONES[tone] || TONES['Warm and direct'];
+    var title = capitalize(topic);
+    var subject = topic.charAt(0).toLowerCase() + topic.slice(1);
+    return [
+      '# ' + title,
+      '',
+      style.opening + ' This draft is written for ' + audience +
+        ', in a ' + style.voice + ' tone, and it focuses on ' + subject + '.',
+      '',
+      '## Why it matters',
+      '',
+      'For ' + audience + ', ' + subject + ' is not a nice-to-have. ' +
+        'Done well, it saves time, removes guesswork and makes the next decision easier. ' +
+        '[Add one concrete example or number here to prove the point.]',
+      '',
+      '## What to know first',
+      '',
+      '### 1. Start with the outcome',
+      '',
+      'Write down what success looks like in one sentence. Every choice after that ' +
+        'should make that outcome more likely — if it does not, cut it.',
+      '',
+      '### 2. Keep the process visible',
+      '',
+      'List the steps where everyone can see them. A short, visible checklist beats ' +
+        'a long plan nobody opens, especially for ' + audience + '.',
+      '',
+      '### 3. Review before you publish',
+      '',
+      'Read the draft once for accuracy and once for clarity. Check names, numbers ' +
+        'and links, then ask: would ' + audience + ' know what to do next?',
+      '',
+      '## Practical next steps',
+      '',
+      '1. Define the outcome in one sentence.',
+      '2. Draft the first version — rough is fine.',
+      '3. Review it against the outcome and tighten the opening.',
+      '4. Publish, share it with ' + audience + ', and note what to improve next time.',
+      '',
+      '## Conclusion',
+      '',
+      capitalize(subject) + ' does not need to be complicated. ' +
+        'A clear outcome, a visible process and one honest review will carry most of the weight.',
+      '',
+      style.cta,
+      '',
+      '---',
+      '',
+      '*Draft generated locally by the template assistant in this browser demo — ' +
+        'a structured outline from your brief, not AI-generated text. Edit freely before publishing.*',
+      ''
+    ].join('\n');
+  }
+
+  /* Exposed for headless testing of the pure logic. */
+  if (typeof window !== 'undefined') {
+    window.__acwpDemo = {
+      countWords: countWords,
+      formatReadingTime: formatReadingTime,
+      slugify: slugify,
+      buildDraft: buildDraft,
+      STATUSES: STATUSES
+    };
+  }
+  if (typeof document === 'undefined') return;
+
+  var editor = document.getElementById('editor');
+  if (!editor) return;
+  var titleInput = document.getElementById('docTitle');
+  var badge = document.getElementById('statusBadge');
+  var badgeText = document.getElementById('statusBadgeText');
+  var msg = document.getElementById('demoMsg');
+  var statWords = document.getElementById('statWords');
+  var statChars = document.getElementById('statChars');
+  var statReading = document.getElementById('statReading');
+  var statSaved = document.getElementById('statSaved');
+  var versionList = document.getElementById('versionList');
+  var versionEmpty = document.getElementById('versionEmpty');
+  var status = 'Draft';
+  var saveTimer = null;
+
+  function store(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+  function read(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function showMsg(text, isError) {
+    msg.textContent = text;
+    msg.className = 'demo-msg' + (isError ? ' error' : '');
+  }
+  function updateStats() {
+    var words = countWords(editor.value);
+    statWords.textContent = words.toLocaleString('en-IN');
+    statChars.textContent = editor.value.length.toLocaleString('en-IN');
+    statReading.textContent = formatReadingTime(words);
+  }
+  function setStatus(next, announce) {
+    status = STATUSES.indexOf(next) >= 0 ? next : 'Draft';
+    badge.setAttribute('data-status', status);
+    badgeText.textContent = status;
+    document.querySelectorAll('[data-status-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed',
+        btn.getAttribute('data-status-btn') === status ? 'true' : 'false');
+    });
+    if (announce) showMsg('Workflow status set to "' + status + '".');
+  }
+  function autosave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(function () {
+      var ok = store(CURRENT_KEY, {
+        title: titleInput.value, content: editor.value, status: status,
+        savedAt: new Date().toISOString()
+      });
+      statSaved.textContent = ok
+        ? 'Autosaved in this browser · ' + new Date().toLocaleTimeString('en-IN',
+            { hour: 'numeric', minute: '2-digit' })
+        : 'Autosave unavailable in this browser';
+    }, 350);
+  }
+  function refresh() { updateStats(); autosave(); }
+
+  /* ----- Versions ----- */
+  function loadVersions() {
+    var versions = read(VERSIONS_KEY, []);
+    return Array.isArray(versions) ? versions : [];
+  }
+  function renderVersions() {
+    var versions = loadVersions();
+    versionList.textContent = '';
+    versionEmpty.style.display = versions.length ? 'none' : '';
+    versions.forEach(function (version) {
+      var li = document.createElement('li');
+      li.className = 'version-item';
+      var name = document.createElement('b');
+      name.textContent = version.title || 'Untitled draft';
+      var meta = document.createElement('span');
+      var when = new Date(version.savedAt);
+      meta.textContent = (version.status || 'Draft') + ' · ' +
+        countWords(version.content).toLocaleString('en-IN') + ' words · ' +
+        (isNaN(when) ? '' : when.toLocaleString('en-IN',
+          { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }));
+      var actions = document.createElement('div');
+      actions.className = 'version-actions';
+      var restore = document.createElement('button');
+      restore.type = 'button';
+      restore.textContent = 'Restore';
+      restore.addEventListener('click', function () {
+        titleInput.value = version.title || 'Untitled draft';
+        editor.value = version.content || '';
+        setStatus(version.status, false);
+        refresh();
+        showMsg('Version restored: "' + (version.title || 'Untitled draft') + '".');
+        editor.focus();
+      });
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'danger';
+      remove.textContent = 'Delete';
+      remove.addEventListener('click', function () {
+        store(VERSIONS_KEY, loadVersions().filter(function (v) {
+          return v.id !== version.id;
+        }));
+        renderVersions();
+        showMsg('Saved version deleted.');
+      });
+      actions.appendChild(restore);
+      actions.appendChild(remove);
+      li.appendChild(name);
+      li.appendChild(meta);
+      li.appendChild(actions);
+      versionList.appendChild(li);
+    });
+  }
+
+  /* ----- Brief → template draft ----- */
+  document.getElementById('briefForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var topic = document.getElementById('briefTopic').value.trim();
+    var audience = document.getElementById('briefAudience').value.trim();
+    var tone = document.getElementById('briefTone').value;
+    if (!topic) {
+      showMsg('Add a topic first — the template assistant needs something to build from.', true);
+      document.getElementById('briefTopic').focus();
+      return;
+    }
+    if (editor.value.trim() &&
+        !window.confirm('Replace the current draft with a new template draft? ' +
+          'Save a version first if you want to keep it.')) {
+      return;
+    }
+    titleInput.value = capitalize(topic);
+    editor.value = buildDraft(topic, audience, tone);
+    setStatus('Draft', false);
+    refresh();
+    showMsg('Template draft generated locally from your brief. Edit it, then save a version.');
+    editor.focus();
+  });
+
+  /* ----- Editor / workflow / actions ----- */
+  editor.addEventListener('input', refresh);
+  titleInput.addEventListener('input', autosave);
+  document.querySelectorAll('[data-status-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setStatus(btn.getAttribute('data-status-btn'), true);
+      autosave();
+    });
+  });
+
+  document.getElementById('saveVersionBtn').addEventListener('click', function () {
+    if (!editor.value.trim()) {
+      showMsg('Write or generate a draft first, then save a version.', true);
+      editor.focus();
+      return;
+    }
+    var versions = loadVersions();
+    versions.unshift({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      title: titleInput.value.trim() || 'Untitled draft',
+      content: editor.value,
+      status: status,
+      savedAt: new Date().toISOString()
+    });
+    if (store(VERSIONS_KEY, versions.slice(0, 30))) {
+      renderVersions();
+      showMsg('Version saved in this browser (' + Math.min(versions.length, 30) +
+        ' saved). Restore it any time from the list.');
+    } else {
+      showMsg('Could not save — browser storage is unavailable or full.', true);
+    }
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', function () {
+    if (!editor.value.trim()) {
+      showMsg('There is nothing to export yet — write or generate a draft first.', true);
+      editor.focus();
+      return;
+    }
+    var title = titleInput.value.trim() || 'Untitled draft';
+    var body = editor.value.trimStart().charAt(0) === '#'
+      ? editor.value
+      : '# ' + title + '\n\n' + editor.value;
+    var blob = new Blob([body], { type: 'text/markdown;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = slugify(title) + '.md';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showMsg('Exported "' + slugify(title) + '.md" (' +
+      countWords(editor.value).toLocaleString('en-IN') + ' words, status: ' + status + ').');
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    if (editor.value.trim() &&
+        !window.confirm('Clear the current draft? Saved versions stay untouched.')) {
+      return;
+    }
+    titleInput.value = 'Untitled draft';
+    editor.value = '';
+    setStatus('Draft', false);
+    refresh();
+    showMsg('Draft cleared. Saved versions are still in the list.');
+    editor.focus();
+  });
+
+  /* ----- Init: restore autosaved draft, or seed a sample ----- */
+  var saved = read(CURRENT_KEY, null);
+  if (saved && typeof saved.content === 'string') {
+    titleInput.value = saved.title || 'Untitled draft';
+    editor.value = saved.content;
+    setStatus(saved.status, false);
+    statSaved.textContent = 'Restored from this browser';
+  } else {
+    titleInput.value = 'Welcome to the browser demo';
+    editor.value = [
+      '# Welcome to the browser demo',
+      '',
+      'This editor really works. Type here and watch the word count, character',
+      'count and reading time update live. Your draft autosaves in this browser.',
+      '',
+      '## Things to try',
+      '',
+      '1. Fill in the brief on the left and generate a template draft.',
+      '2. Move the status from Draft to In review, Approved and Published.',
+      '3. Save a version, change the text, then restore the saved version.',
+      '4. Export the draft as a Markdown (.md) file.',
+      '',
+      'The generator is a local template assistant, not real AI — real AI',
+      'generation is available in the self-hosted app with your own provider key.',
+      ''
+    ].join('\n');
+    setStatus('Draft', false);
+  }
+  updateStats();
+  renderVersions();
 })();
 </script>
 </body>
