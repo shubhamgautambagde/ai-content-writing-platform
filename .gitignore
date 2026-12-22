@@ -1,0 +1,21 @@
+# Local secrets (never commit; see config/config.example.php)
+config/config.local.php
+tests/config.test.php
+
+# Runtime data
+storage/installed.lock
+storage/logs/*
+storage/private/*
+!storage/logs/.gitkeep
+!storage/private/.gitkeep
+
+# Packages and local archives
+*.zip
+vendor/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

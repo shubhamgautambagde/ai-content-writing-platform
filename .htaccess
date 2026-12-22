@@ -1,0 +1,36 @@
+# Root-level fallback: if the document root points at the project folder instead of /public,
+# deny everything outside the public directory. Remove this file when the host document root
+# is correctly set to public/.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
+
+<Directory "app">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Directory>
+<Directory "config">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Directory>
+<Directory "storage">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Directory>
+<Directory "database">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Directory>
+<Directory "tests">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Directory>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Writing Platform — Demo</title>
+<meta name="description" content="Self-hosted team content writing workspace: briefs, brand voices, Markdown editor, review workflow and credit billing. PHP + MySQL.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16233f;background:#f6f8fd}
+.banner{background:#fff3cd;color:#664d03;padding:12px 20px;text-align:center;font-size:15px;border-bottom:1px solid #ffe69c}
+header{background:linear-gradient(135deg,#2457d6,#123a94);color:#fff;padding:64px 20px;text-align:center}
+header h1{margin:0 0 12px;font-size:40px}header p{max-width:720px;margin:0 auto 24px;font-size:18px;opacity:.92}
+.btn{display:inline-block;background:#fff;color:#123a94;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;margin:4px}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+main{max-width:1080px;margin:0 auto;padding:40px 20px}
+h2{text-align:center;margin:40px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 2px 10px rgba(18,58,148,.08)}
+.card h3{margin-top:0;color:#123a94}
+.price{font-size:32px;font-weight:700;color:#123a94}.price small{font-size:14px;color:#5a6b8c;font-weight:400}
+ul{padding-left:18px;line-height:1.7}
+footer{text-align:center;padding:32px 20px;color:#5a6b8c;font-size:14px}
+</style>
+</head>
+<body>
+<div class="banner"><strong>Static demo only.</strong> This page shows the product and pricing. The full application is PHP + MySQL and needs its own hosting — it does not run on GitHub Pages.</div>
+<header>
+<h1>AI Content Writing Platform</h1>
+<p>Brief, draft, review and publish marketing content in one workspace — project briefs, brand-voice profiles, a Markdown editor with version history, and a team approval workflow.</p>
+<a class="btn" href="https://github.com/shubhamgautambagde/ai-content-writing-platform">View source on GitHub</a>
+<a class="btn alt" href="#pricing">See pricing</a>
+</header>
+<main>
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>1. Brief</h3><p>Create a project brief with audience, tone, format, keywords and sources. Save reusable prompt presets and brand voices.</p></div>
+<div class="card"><h3>2. Draft</h3><p>Generate an outline or draft with the built-in local template assistant, or connect your own OpenAI-compatible provider key.</p></div>
+<div class="card"><h3>3. Review</h3><p>Edit in Markdown with autosave and version history, then move through review, changes requested, approval and publishing.</p></div>
+<div class="card"><h3>4. Publish</h3><p>Export to Markdown, HTML or plain text. Credits are charged atomically — failed jobs charge nothing.</p></div>
+</div>
+<h2>Features</h2>
+<div class="grid">
+<div class="card"><h3>Team workspaces</h3><p>Multi-workspace tenancy with five roles — super admin, workspace admin, editor, writer and viewer.</p></div>
+<div class="card"><h3>Editorial workflow</h3><p>Draft to in-review to approved to published, with publishing blocked until approval.</p></div>
+<div class="card"><h3>Credits &amp; plans</h3><p>Monthly credit allowances, usage ledger and an admin plan editor.</p></div>
+<div class="card"><h3>Self-hosted &amp; secure</h3><p>Plain PHP 8.1+ and MySQL, no framework. CSRF protection, encrypted provider keys, audit log.</p></div>
+</div>
+<h2 id="pricing">Pricing</h2>
+<div class="grid">
+<div class="card"><h3>Free</h3><div class="price">₹0<small> / month</small></div><ul><li>10 generation credits / month</li><li>Markdown editor</li><li>Version history</li><li>Local template generator</li></ul></div>
+<div class="card"><h3>Starter</h3><div class="price">₹999<small> / month</small></div><ul><li>60 generation credits / month</li><li>All editor features</li><li>Brand voices</li><li>Email support</li></ul></div>
+<div class="card"><h3>Professional</h3><div class="price">₹2,499<small> / month</small></div><ul><li>250 generation credits / month</li><li>Review workflow</li><li>AI provider connection</li><li>Priority support</li></ul></div>
+<div class="card"><h3>Agency</h3><div class="price">₹4,999<small> / month</small></div><ul><li>800 generation credits / month</li><li>Multiple seats</li><li>White-label exports</li><li>Dedicated support</li></ul></div>
+</div>
+<h2>Honest limits</h2>
+<div class="card"><p>The built-in generator is a clearly labeled local template assistant, not real AI. Real AI generation works only after you connect your own authorized OpenAI-compatible provider key. No payment gateway is configured — billing rows are recorded as manual/pending and never pretend to be a gateway transaction. Email uses a log transport until real SMTP is configured.</p></div>
+</main>
+<footer>AI Content Writing Platform — self-hosted PHP + MySQL. <a href="https://github.com/shubhamgautambagde/ai-content-writing-platform">GitHub repository</a></footer>
+</body>
+</html>
